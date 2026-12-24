@@ -123,8 +123,16 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		// TODO (Question 5): implement
-		return null;
+		int degree = this.getDegree();
+		double[] result =  new double[degree];
+		for (int i = 0; i < degree; i++){
+			result[i] = (i+1)*this.getCoefficient(i+1);
+		}
+		if (degree == 0){
+			return new Polynomial();
+		}
+		Polynomial firstDerivation = new Polynomial(result);
+		return firstDerivation;
 	}
 
 	/*
